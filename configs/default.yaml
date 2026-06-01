@@ -1,0 +1,40 @@
+profile:
+  name: Default
+  description: 默认配置 - 侧键映射为浏览器前进/后退
+
+applications: []
+
+buttons:
+  xbutton1:
+    action: key
+    key: alt+left
+  xbutton2:
+    action: key
+    key: alt+right
+
+gestures:
+  activation_button: xbutton1
+  direction_threshold: 50
+  directions:
+    up:
+      action: key
+      key: ctrl+t
+    down:
+      action: key
+      key: ctrl+w
+    left:
+      action: key
+      key: alt+left
+    right:
+      action: key
+      key: alt+right
+  trajectories: []
+
+sensitivity:
+  enabled: false
+  multiplier: 1.0
+
+scroll:
+  invert_vertical: false
+  invert_horizontal: false
+  speed_multiplier: 1.0

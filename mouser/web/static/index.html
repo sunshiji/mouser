@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouser - 鼠标重映射设置</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <h1>Mouser</h1>
+        <div id="status-bar">
+            <span id="status-dot" class="dot active"></span>
+            <span id="status-text">已启用</span>
+            <span id="active-profile">配置: Default</span>
+        </div>
+    </header>
+
+    <nav>
+        <button class="tab active" data-tab="profiles">配置管理</button>
+        <button class="tab" data-tab="buttons">按键映射</button>
+        <button class="tab" data-tab="gestures">手势设置</button>
+        <button class="tab" data-tab="settings">高级设置</button>
+        <button class="tab" data-tab="devices">设备信息</button>
+    </nav>
+
+    <main>
+        <!-- 配置管理 -->
+        <section id="tab-profiles" class="tab-content active">
+            <div class="section-header">
+                <h2>配置文件</h2>
+                <button id="btn-new-profile" class="btn-primary">新建配置</button>
+            </div>
+            <div id="profiles-list" class="card-list"></div>
+        </section>
+
+        <!-- 按键映射 -->
+        <section id="tab-buttons" class="tab-content">
+            <h2>按键映射</h2>
+            <p class="hint">点击按钮编辑映射动作</p>
+            <div class="mouse-diagram">
+                <div class="mouse-body">
+                    <div class="mouse-btn" data-btn="middle" title="中键">中键</div>
+                    <div class="mouse-btn side" data-btn="xbutton1" title="侧键1（后退）">侧键1</div>
+                    <div class="mouse-btn side" data-btn="xbutton2" title="侧键2（前进）">侧键2</div>
+                </div>
+            </div>
+            <div id="button-mappings"></div>
+        </section>
+
+        <!-- 手势设置 -->
+        <section id="tab-gestures" class="tab-content">
+            <h2>手势设置</h2>
+            <div class="gesture-config">
+                <div class="form-group">
+                    <label>激活按钮</label>
+                    <select id="gesture-activation-btn">
+                        <option value="xbutton1">侧键1</option>
+                        <option value="xbutton2">侧键2</option>
+                        <option value="middle">中键</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>方向阈值 (像素)</label>
+                    <input type="range" id="gesture-threshold" min="20" max="150" value="50">
+                    <span id="threshold-value">50</span>
+                </div>
+            </div>
+
+            <h3>方向手势</h3>
+            <div class="direction-grid">
+                <div class="dir-item" data-dir="up">
+                    <span class="dir-arrow">↑</span>
+                    <input type="text" placeholder="ctrl+t" data-dir="up">
+                </div>
+                <div class="dir-item" data-dir="down">
+                    <span class="dir-arrow">↓</span>
+                    <input type="text" placeholder="ctrl+w" data-dir="down">
+                </div>
+                <div class="dir-item" data-dir="left">
+                    <span class="dir-arrow">←</span>
+                    <input type="text" placeholder="alt+left" data-dir="left">
+                </div>
+                <div class="dir-item" data-dir="right">
+                    <span class="dir-arrow">→</span>
+                    <input type="text" placeholder="alt+right" data-dir="right">
+                </div>
+            </div>
+
+            <h3>轨迹手势</h3>
+            <div class="trajectory-section">
+                <canvas id="gesture-canvas" width="300" height="300"></canvas>
+                <div class="trajectory-controls">
+                    <input type="text" id="trajectory-name" placeholder="手势名称">
+                    <button id="btn-record-gesture" class="btn-primary">录制手势</button>
+                    <button id="btn-test-gesture" class="btn-secondary">测试识别</button>
+                    <button id="btn-clear-canvas" class="btn-secondary">清除画布</button>
+                </div>
+                <div id="trajectory-result"></div>
+            </div>
+        </section>
+
+        <!-- 高级设置 -->
+        <section id="tab-settings" class="tab-content">
+            <h2>高级设置</h2>
+            <div class="settings-group">
+                <h3>灵敏度</h3>
+                <div class="form-group">
+                    <label>启用灵敏度调整</label>
+                    <input type="checkbox" id="sensitivity-enabled">
+                </div>
+                <div class="form-group">
+                    <label>倍率</label>
+                    <input type="range" id="sensitivity-multiplier" min="0.5" max="3" step="0.1" value="1.0">
+                    <span id="sensitivity-value">1.0x</span>
+                </div>
+            </div>
+            <div class="settings-group">
+                <h3>滚轮</h3>
+                <div class="form-group">
+                    <label>反转垂直滚动</label>
+                    <input type="checkbox" id="scroll-invert-v">
+                </div>
+                <div class="form-group">
+                    <label>反转水平滚动</label>
+                    <input type="checkbox" id="scroll-invert-h">
+                </div>
+                <div class="form-group">
+                    <label>滚动速度倍率</label>
+                    <input type="range" id="scroll-speed" min="0.5" max="5" step="0.5" value="1.0">
+                    <span id="scroll-speed-value">1.0x</span>
+                </div>
+            </div>
+            <div class="settings-group">
+                <h3>应用匹配</h3>
+                <div id="app-rules"></div>
+                <button id="btn-add-app" class="btn-secondary">添加应用规则</button>
+            </div>
+            <button id="btn-save-settings" class="btn-primary">保存设置</button>
+        </section>
+
+        <!-- 设备信息 -->
+        <section id="tab-devices" class="tab-content">
+            <h2>检测到的设备</h2>
+            <button id="btn-refresh-devices" class="btn-secondary">刷新</button>
+            <div id="devices-list"></div>
+        </section>
+    </main>
+
+    <!-- 弹窗 -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modal-title"></h3>
+            <div id="modal-body"></div>
+            <div class="modal-actions">
+                <button id="modal-cancel" class="btn-secondary">取消</button>
+                <button id="modal-confirm" class="btn-primary">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
