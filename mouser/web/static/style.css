@@ -1,0 +1,419 @@
+:root {
+    --bg: #1a1b2e;
+    --bg-card: #232440;
+    --bg-input: #2d2f52;
+    --text: #e8e9f3;
+    --text-dim: #9a9cb8;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --border: #3d3f68;
+    --radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#status-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--danger);
+}
+.dot.active {
+    background: var(--success);
+    box-shadow: 0 0 8px var(--success);
+}
+
+nav {
+    display: flex;
+    gap: 4px;
+    padding: 12px 32px;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+}
+
+.tab {
+    padding: 8px 20px;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+.tab:hover {
+    color: var(--text);
+    background: var(--bg-input);
+}
+.tab.active {
+    color: var(--text);
+    background: var(--primary);
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+
+h2 {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+}
+h3 {
+    font-size: 1.1rem;
+    margin: 20px 0 12px;
+}
+
+.hint {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+.btn-secondary {
+    background: var(--bg-input);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+    border-color: var(--primary);
+}
+.btn-danger {
+    padding: 6px 12px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    background: transparent;
+    color: var(--danger);
+    font-size: 0.85rem;
+}
+.btn-danger:hover {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.card-list {
+    display: grid;
+    gap: 12px;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color 0.2s;
+}
+.card:hover {
+    border-color: var(--primary);
+}
+.card.active {
+    border-color: var(--success);
+}
+.card-info h4 {
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+.card-info p {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+.card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.mouse-diagram {
+    display: flex;
+    justify-content: center;
+    margin: 24px 0;
+}
+.mouse-body {
+    position: relative;
+    width: 180px;
+    height: 260px;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 40px 40px 60px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+    gap: 16px;
+}
+.mouse-btn {
+    padding: 10px 20px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 0.85rem;
+    text-align: center;
+    transition: all 0.2s;
+}
+.mouse-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: white;
+}
+.mouse-btn.side {
+    position: absolute;
+    left: -70px;
+}
+.mouse-btn[data-btn="xbutton1"] { top: 80px; }
+.mouse-btn[data-btn="xbutton2"] { top: 130px; }
+
+#button-mappings {
+    margin-top: 24px;
+}
+
+.mapping-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+}
+.mapping-item label {
+    min-width: 80px;
+    font-weight: 600;
+}
+.mapping-item select, .mapping-item input {
+    flex: 1;
+    padding: 6px 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.form-group label {
+    min-width: 140px;
+    color: var(--text-dim);
+}
+.form-group input[type="range"] {
+    flex: 1;
+    max-width: 200px;
+}
+.form-group select, .form-group input[type="text"] {
+    padding: 6px 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+}
+
+.direction-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 500px;
+}
+.dir-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.dir-arrow {
+    font-size: 1.5rem;
+    width: 36px;
+    text-align: center;
+}
+.dir-item input {
+    flex: 1;
+    padding: 6px 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+}
+
+.trajectory-section {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+#gesture-canvas {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    cursor: crosshair;
+}
+.trajectory-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.trajectory-controls input {
+    padding: 8px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+}
+#trajectory-result {
+    margin-top: 12px;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+.settings-group {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+}
+.settings-group h3 {
+    margin-top: 0;
+}
+
+#devices-list {
+    margin-top: 16px;
+}
+.device-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+}
+.device-card h4 {
+    color: var(--primary-hover);
+    margin-bottom: 8px;
+}
+.device-card p {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal.hidden {
+    display: none;
+}
+.modal-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    min-width: 360px;
+    max-width: 500px;
+}
+.modal-content h3 {
+    margin-bottom: 16px;
+}
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+#app-rules .app-rule {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: center;
+}
+#app-rules input {
+    flex: 1;
+    padding: 6px 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+}

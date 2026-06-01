@@ -1,0 +1,12 @@
+pynput>=1.7.6
+pystray>=0.19.5
+Pillow>=10.0
+pyyaml>=6.0
+pydantic>=2.0
+fastapi>=0.100
+uvicorn>=0.23
+websockets>=11.0
+hidapi>=0.14
+psutil>=5.9
+loguru>=0.7
+pywin32>=306

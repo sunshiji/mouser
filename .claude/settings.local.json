@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(pip show *)",
+      "Bash(python -c \"import sys; print\\(sys.version\\)\")",
+      "Bash(python3 -c \"import sys; print\\(sys.version\\)\")",
+      "Bash(pip install *)",
+      "Bash(python -m pytest tests/ -v)",
+      "Bash(python -c \"from mouser.config.manager import ConfigManager; from mouser.remap.engine import RemapEngine; from mouser.gesture.detector import GestureDetector; from mouser.hooks.mouse_hook import MouseHook; from mouser.hooks.interceptor import Interceptor; from mouser.appswitch.monitor import AppMonitor; from mouser.remap.sensitivity import SensitivityManager; from mouser.hooks.device_detect import detect_logitech_mice; print\\('All imports OK'\\)\")",
+      "Bash(python -c ' *)"
+    ]
+  }
+}
